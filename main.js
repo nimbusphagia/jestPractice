@@ -27,4 +27,27 @@ const calculator = {
     return a * b;
   },
 };
-export { capitalize, reverseString, calculator };
+
+function getAlphabet() {
+  return Array.from({ length: 26 }, (_, i) => String.fromCharCode(97 + i));
+}
+
+function caesarCipher(str, sf) {
+  const alph = getAlphabet();
+  const splitString = str.split("");
+  const encryptedArr = splitString.map((x) => {
+    if (!/^[a-zA-Z]$/.test(x)) {
+      return x;
+    } else {
+      const i = alph.indexOf(x.toLowerCase());
+      const shifted = alph[(i + sf + 26) % 26];
+      if (x === x.toUpperCase()) {
+        return shifted.toUpperCase();
+      } else {
+        return shifted;
+      }
+    }
+  });
+  return encryptedArr.join("");
+}
+export { capitalize, reverseString, calculator, caesarCipher };

@@ -21,3 +21,12 @@ test(" multiply 5 * 10", () => {
   const calc = main.calculator;
   expect(calc.multiply(5, 10)).toBe(50);
 });
+test("shift factor 3", () => {
+  expect(main.caesarCipher("xyz", 3)).toBe("abc");
+});
+test("cypher mixed lettercase", () => {
+  expect(main.caesarCipher("HeLLo", 3)).toBe("KhOOr");
+});
+test("cypher with punctuation", () => {
+  expect(main.caesarCipher("Hello, World!", 3)).toBe("Khoor, Zruog!");
+});
