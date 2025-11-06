@@ -50,4 +50,12 @@ function caesarCipher(str, sf) {
   });
   return encryptedArr.join("");
 }
-export { capitalize, reverseString, calculator, caesarCipher };
+function analyzeArray(numArr) {
+  return {
+    average: numArr.reduce((sum, n) => sum + n, 0) / numArr.length,
+    min: Math.min(...numArr),
+    max: Math.max(...numArr),
+    length: numArr.length,
+  };
+}
+export { capitalize, reverseString, calculator, caesarCipher, analyzeArray };
